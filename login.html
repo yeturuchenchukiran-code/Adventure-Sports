@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login – Adventure Sports</title>
+  <meta name="description" content="Login to your Adventure Sports account and continue your journey.">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *, *::before, *::after {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+
+    :root {
+      --green: #00e87a;
+      --green-dark: #00b85f;
+      --green-glow: rgba(0, 232, 122, 0.35);
+      --red: #ff4d6d;
+      --glass-bg: rgba(255, 255, 255, 0.07);
+      --glass-border: rgba(255, 255, 255, 0.15);
+      --text-muted: #94a3b8;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        linear-gradient(135deg, rgba(0,0,0,0.78) 0%, rgba(0,20,10,0.88) 100%),
+        url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920') center/cover no-repeat fixed;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(0,232,122,0.18) 0%, transparent 65%);
+      top: -120px; right: -120px;
+      border-radius: 50%;
+      filter: blur(70px);
+      pointer-events: none;
+      animation: pulse 6s ease-in-out infinite alternate;
+    }
+    @keyframes pulse { to { transform: scale(1.2); opacity: 0.6; } }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid var(--glass-border);
+      border-radius: 32px;
+      padding: 50px 44px 42px;
+      box-shadow:
+        0 0 0 1px rgba(0,232,122,0.08),
+        0 32px 80px rgba(0,0,0,0.55),
+        0 0 70px rgba(0,232,122,0.1);
+      animation: cardIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(28px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 40px; right: 40px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--green), transparent);
+      border-radius: 0 0 4px 4px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .logo-wrap {
+      width: 74px; height: 74px;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, rgba(0,232,122,0.2), rgba(0,232,122,0.04));
+      border: 1px solid rgba(0,232,122,0.3);
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 35px rgba(0,232,122,0.22), inset 0 1px 0 rgba(255,255,255,0.1);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .logo-wrap img {
+      width: 44px; height: 44px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 10px rgba(0,232,122,0.65));
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(1deg); }
+    }
+
+    .header h1 {
+      font-size: 32px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+    .header h1 span { color: var(--green); }
+
+    .header p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Email pre-fill badge */
+    .prefill-badge {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,232,122,0.1);
+      border: 1px solid rgba(0,232,122,0.25);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: var(--green);
+      animation: fadeIn 0.4s ease;
+    }
+    .prefill-badge.show { display: flex; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+
+    .form-group { margin-bottom: 20px; }
+
+    .input-icon-wrapper { position: relative; }
+
+    .input-icon-wrapper .icon {
+      position: absolute;
+      left: 18px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 15px;
+      pointer-events: none;
+      transition: color 0.3s;
+    }
+
+    .input-icon-wrapper input {
+      width: 100%;
+      padding: 15px 18px 15px 46px;
+      background: rgba(255,255,255,0.06);
+      border: 1.5px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      font-size: 15px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .input-icon-wrapper input::placeholder { color: var(--text-muted); }
+
+    .input-icon-wrapper input:focus {
+      border-color: var(--green);
+      background: rgba(0,232,122,0.05);
+      box-shadow: 0 0 0 3px rgba(0,232,122,0.12), 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    .input-icon-wrapper input:focus ~ .icon { color: var(--green); }
+
+    .toggle-pw {
+      position: absolute;
+      right: 16px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 15px;
+      transition: color 0.3s;
+    }
+    .toggle-pw:hover { color: var(--green); }
+
+    .error-msg {
+      font-size: 12px;
+      color: var(--red);
+      margin-top: 6px;
+      padding-left: 4px;
+      display: none;
+      animation: shake 0.3s ease;
+    }
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+      color: #000;
+      font-family: 'Outfit', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .btn-login::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.25), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .btn-login:hover::before { opacity: 1; }
+    .btn-login:hover { transform: translateY(-3px); box-shadow: 0 12px 36px var(--green-glow); }
+    .btn-login:active { transform: translateY(-1px); }
+    .btn-login .btn-text { position: relative; z-index: 1; }
+
+    .btn-login.loading .btn-text { opacity: 0; }
+    .btn-login.loading::after {
+      content: '';
+      position: absolute;
+      width: 20px; height: 20px;
+      border: 2px solid rgba(0,0,0,0.3);
+      border-top-color: #000;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      top: 50%; left: 50%;
+      margin: -10px 0 0 -10px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .footer-link {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .footer-link a {
+      color: var(--green);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .footer-link a:hover { border-bottom-color: var(--green); }
+
+    .toast {
+      position: fixed;
+      bottom: 30px; left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: rgba(0,0,0,0.9);
+      border: 1px solid var(--green);
+      border-radius: 12px;
+      padding: 14px 24px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 8px 30px rgba(0,232,122,0.25);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 9999;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s;
+      opacity: 0;
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast .toast-icon { color: var(--green); font-size: 16px; }
+
+    @media (max-width: 500px) {
+      .card { padding: 36px 22px 30px; border-radius: 24px; }
+      .header h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" role="main">
+    <div class="header">
+      <div class="logo-wrap">
+        <img src="logo.webp" alt="Adventure Sports Logo">
+      </div>
+      <h1>Welcome <span>Back</span></h1>
+      <p>Login to continue your adventure</p>
+    </div>
+
+    <!-- Pre-fill notice -->
+    <div class="prefill-badge" id="prefillBadge">
+      <i class="fa-solid fa-circle-check"></i>
+      <span>Email auto-filled from your sign up</span>
+    </div>
+
+    <form id="loginForm" novalidate>
+
+      <!-- Email -->
+      <div class="form-group">
+        <div class="input-icon-wrapper">
+          <input type="email" id="loginEmail" placeholder="Email Address" autocomplete="email" required>
+          <i class="fa-solid fa-envelope icon"></i>
+        </div>
+        <div class="error-msg" id="emailErr">Please enter a valid email.</div>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <div class="input-icon-wrapper">
+          <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password" required>
+          <i class="fa-solid fa-lock icon"></i>
+          <i class="fa-solid fa-eye toggle-pw" id="togglePw" onclick="togglePw()" title="Toggle visibility"></i>
+        </div>
+        <div class="error-msg" id="pwErr">Incorrect password. Please try again.</div>
+      </div>
+
+      <button type="submit" class="btn-login" id="loginBtn">
+        <span class="btn-text">
+          <i class="fa-solid fa-right-to-bracket" style="margin-right:8px;"></i>
+          Login
+        </span>
+      </button>
+
+    </form>
+
+    <div class="footer-link">
+      Don't have an account? <a href="signup.html">Sign up free</a>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check toast-icon" id="toastIcon"></i>
+    <span id="toastMsg">Welcome back!</span>
+  </div>
+
+  <script>
+    // Auto-fill email from query string (set by signup page)
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const email  = params.get('email');
+      if (email) {
+        document.getElementById('loginEmail').value = email;
+        document.getElementById('prefillBadge').classList.add('show');
+      }
+    });
+
+    function togglePw() {
+      const inp = document.getElementById('loginPassword');
+      const ico = document.getElementById('togglePw');
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        ico.classList.replace('fa-eye', 'fa-eye-slash');
+      } else {
+        inp.type = 'password';
+        ico.classList.replace('fa-eye-slash', 'fa-eye');
+      }
+    }
+
+    function showToast(msg, isError = false) {
+      const toast   = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      const icon    = document.getElementById('toastIcon');
+      toastMsg.textContent = msg;
+      if (isError) {
+        toast.style.borderColor = '#ff4d6d';
+        icon.style.color = '#ff4d6d';
+        icon.className = 'fa-solid fa-circle-xmark toast-icon';
+      } else {
+        toast.style.borderColor = '#00e87a';
+        icon.style.color = '#00e87a';
+        icon.className = 'fa-solid fa-circle-check toast-icon';
+      }
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    function showErr(id, show) {
+      document.getElementById(id).style.display = show ? 'block' : 'none';
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const emailInput = document.getElementById('loginEmail').value.trim();
+      const pwInput    = document.getElementById('loginPassword').value;
+
+      // Support both new keys (adv_*) and old keys for backward compatibility
+      const savedEmail = localStorage.getItem('adv_email') || localStorage.getItem('email');
+      const savedPw    = localStorage.getItem('adv_password') || localStorage.getItem('password');
+
+      let valid = true;
+
+      if (!emailInput) { showErr('emailErr', true); valid = false; }
+      else showErr('emailErr', false);
+
+      if (!pwInput) { showErr('pwErr', true); valid = false; }
+      else showErr('pwErr', false);
+
+      if (!valid) return;
+
+      const btn = document.getElementById('loginBtn');
+      btn.classList.add('loading');
+      btn.disabled = true;
+
+      setTimeout(() => {
+        if (emailInput === savedEmail && pwInput === savedPw) {
+          // Mark as logged in
+          localStorage.setItem('adv_loggedIn', 'true');
+          showToast('Login successful! Redirecting…');
+          setTimeout(() => window.location.href = 'dashboard.html', 1500);
+        } else {
+          btn.classList.remove('loading');
+          btn.disabled = false;
+          showErr('pwErr', true);
+          document.getElementById('pwErr').textContent = 'Invalid email or password.';
+          showToast('Invalid credentials. Please try again.', true);
+        }
+      }, 1000);
+    });
+
+    // Clear errors on input
+    document.getElementById('loginEmail').addEventListener('input', () => showErr('emailErr', false));
+    document.getElementById('loginPassword').addEventListener('input', () => {
+      showErr('pwErr', false);
+      document.getElementById('pwErr').textContent = 'Incorrect password. Please try again.';
+    });
+  </script>
+</body>
+</html>
